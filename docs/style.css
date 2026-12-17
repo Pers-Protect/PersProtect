@@ -1,0 +1,23 @@
+@font-face{font-family:Geist;src:url(Geist.woff2) format("woff2");font-display:swap;font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:auto;width:min(100% - 40px,740px);background:#fbfcfd;color:#363b41;font:17px/1.68 Geist,system-ui,sans-serif;overflow-wrap:anywhere}
+header,header a{display:flex;align-items:center;gap:10px}
+header{padding:24px 0;border-bottom:1px solid #dee2e6;justify-content:space-between}
+header a{font-size:23px;letter-spacing:-.9px;font-weight:720;text-decoration:none;color:#16181b}
+header span,.date,footer{font-size:15px;color:#565c63}
+a{color:#086c89;text-underline-offset:3px}
+a:hover{color:#09475a}
+h1,h2,strong{color:#16181b}
+h1{font-size:clamp(42px,8vw,68px);letter-spacing:-.06em;line-height:1.06;margin:clamp(38px,7vw,76px) 0 12px}
+p{margin:0 0 1em}
+.lead{font-size:clamp(19px,3vw,22px);line-height:1.52;letter-spacing:-.015em;margin:32px 0}
+aside{background:#eaf7fb;border:1px solid #bfe6f0;border-radius:18px;padding:clamp(16px,4vw,28px);font-size:16px}
+.url{font:clamp(13px,3.6vw,21px)/1.75 ui-monospace,monospace;color:#515e66;margin:12px 0}
+mark{background:#bfe6f0;color:#064b60;font-weight:bold;padding:3px 0}
+section{margin:42px 0}
+h2{font-size:clamp(24px,4vw,29px);letter-spacing:-.035em;line-height:1.25;margin:0 0 14px}
+ul{padding-left:22px}
+li{padding-left:4px;margin:12px 0}
+li::marker{color:#0b7593}
+footer{border-top:1px solid #dee2e6;padding:24px 0 44px}
+@media(max-width:480px){header span{font-size:12px}header a{font-size:19px;gap:6px}body{font-size:16px}}
