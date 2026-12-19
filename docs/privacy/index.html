@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Learn what PersProtect for Chrome shares with TypeSafe.pro, how long domain checks stay on your device, and how to turn off protection.">
+<meta name="description" content="Learn what PersProtect for Chrome shares with TypeSafe.pro, PersProtect and Google Web Risk, how long domain checks stay on your device, and how to turn off protection.">
 <title>Privacy Policy · PersProtect for Chrome</title>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
@@ -13,36 +13,42 @@
 <header><a href="https://persprotect.com/"><img src="../icon.png" width="38" height="38" alt="">PersProtect</a><span>Chrome extension</span></header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="date">Effective <time datetime="2026-12-17">December 17, 2026</time></p>
-<p class="lead">PersProtect for Chrome checks website names for signs of phishing and malware. Protection starts off. When you turn it on, the extension shares the hostnames you visit with TypeSafe.pro to check for threats.</p>
+<p class="date">Effective <time datetime="2026-12-19">December 19, 2026</time></p>
+<p class="lead">PersProtect for Chrome checks website names for signs of phishing and malware. Protection starts off. Version 0.2.0 adds Web Risk checks for eligible accounts. Earlier versions only perform the hostname check. When you turn it on, the extension shares the hostnames you visit with TypeSafe.pro to check for threats.</p>
 <aside>
 <strong>What gets sent</strong>
 <p class="url"><span>https://</span><mark>shop.example.com</mark><span>/cart?item=42</span></p>
-Only the highlighted hostname goes into the check. The path and search parameters stay in your browser.
+TypeSafe.pro receives the highlighted hostname. With Web Risk enabled, PersProtect also receives <strong>https://shop.example.com/cart</strong> and submits it to Google Web Risk. Both checks omit the query and fragment.
 </aside>
 <section>
 <h2>What the extension can see</h2>
-<p>Chrome provides navigation events that include the address of the page you open. The extension reads the address locally to identify eligible top-level HTTP and HTTPS visits. When protection is off, it sends no checks. It does not scan page contents or collect form entries, passwords or cookies.</p>
+<p>Chrome provides navigation events that include the address of the page you open. The extension reads the address locally to identify eligible top-level HTTP and HTTPS visits. When protection is off, it sends no site checks. It does not read page contents or form fields, or extract session cookies.</p>
 <p>Checks exclude embedded frames, incognito windows, IP addresses, single-word hostnames and common local suffixes such as .local and .internal. A hostname can still reveal sensitive browsing interests, internal network names or personal identifiers in subdomains.</p>
 </section>
 <section>
-<h2>Who receives a check</h2>
+<h2>Free hostname checks</h2>
 <p>When protection is on and a recent result is unavailable, the extension sends the hostname, including subdomains, over HTTPS to <a href="https://typesafe.pro/">TypeSafe.pro</a> at api.typesafe.pro. The request includes a fixed question about phishing and malware. It excludes the URL path, query string, fragment and browser cookies. No account or API key is required.</p>
 <p>TypeSafe.pro is an independent gateway to TypeSafe AI’s Jev model. The gateway receives connection information such as your IP address. The hostname may also be processed by the upstream model provider. The extension uses the response to decide whether to replace the page with a warning. A check can finish after the site has loaded.</p>
 <p>We have not verified how long the gateway or its upstream provider retains requests or whether they use them for training. For questions about provider logs or deletion, contact <a href="mailto:support@typesafe.pro">support@typesafe.pro</a> or reach out to us below.</p>
 </section>
 <section>
+<h2>Account access and Web Risk in version 0.2.0</h2>
+<p>Opening the popup checks your account at persprotect.com even when protection is off. The extension also refreshes access as needed for Web Risk. Chrome includes your existing PersProtect session cookies on requests to PersProtect. The access request contains no visited URL. PersProtect returns sign-in status, subscription status, administrator role and eligibility. The extension does not copy cookies or send them to TypeSafe.pro or Google.</p>
+<p>Turning on protection after reviewing the disclosure enables automatic Web Risk checks if your account is eligible. If you previously enabled hostname protection, it continues alone until you allow the new checks. The first eligible visit to a hostname sends the scheme, hostname, port if present and path to PersProtect over HTTPS. PersProtect forwards this address to Google Web Risk to detect phishing, malware and unwanted software. A path can include personal identifiers or private links. The extension excludes query strings, fragments and addresses containing embedded credentials from Web Risk submissions.</p>
+<p>PersProtect receives connection information such as your IP address and uses your account to enforce request limits. The server may record a check event with your account ID and whether the service was available via PostHog. The event does not include the submitted URL. See the <a href="https://persprotect.com/legal/privacy">PersProtect privacy policy</a> and <a href="https://cloud.google.com/terms/cloud-privacy-notice">Google Cloud Privacy Notice</a> for more on provider processing. The local cache period below does not determine provider retention.</p>
+</section>
+<section>
 <h2>What stays on your device</h2>
 <ul>
-<li><strong>Protection setting.</strong> Chrome stores your choice locally across restarts until you change it or remove the extension.</li>
-<li><strong>Recent checks.</strong> The extension keeps hostnames, results, expiration times and rate-limit information in browser session memory. It reuses a verdict for 30 minutes and a failed check for 30 seconds. Expired entries may remain until a later cleanup or the end of the session.</li>
+<li><strong>Protection setting.</strong> Chrome stores your protection and consent settings locally across restarts until you change it or remove the extension.</li>
+<li><strong>Recent checks.</strong> The extension keeps account access status temporarily in worker memory and hostnames, results, expiration times and rate-limit information in browser session memory. It reuses a hostname verdict for 30 minutes and may cache failures for 30 seconds. A Web Risk match blocks the whole hostname for up to 30 minutes. Other paths on that hostname are not individually verified during the cache period. The extension does not store paths in this cache. Expired entries may remain until a later cleanup or the end of the session.</li>
 <li><strong>Warning pages.</strong> The blocked hostname appears in the local warning page address. Chrome manages its own browsing history separately.</li>
 </ul>
-<p>Open PersProtect in the Chrome toolbar and turn protection off to stop new checks and clear the session cache. Removing the extension clears its local settings. Neither action erases Chrome history or data already sent to a provider.</p>
+<p>Open PersProtect in the Chrome toolbar and turn protection off to stop new site checks and clear cached site results. Removing the extension clears its local settings. Neither action erases Chrome history or data already sent to a provider.</p>
 </section>
 <section>
 <h2>How we use your data</h2>
-<p>PersProtect uses browsing information only to provide the domain check and warning feature. The extension sends no browsing history to PersProtect servers, contains no advertising or analytics, and does not sell browsing data.</p>
+<p>PersProtect uses browsing information only to provide site checks and warnings. The extension contains no advertising or analytics scripts. We do not sell browsing data.</p>
 <p>Our use of information received from Google APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 </section>
 <section>
