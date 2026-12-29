@@ -4,17 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Learn what PersProtect for Chrome shares with TypeSafe.pro, PersProtect and Google Web Risk, how long domain checks stay on your device, and how to turn off protection.">
-<title>Privacy Policy · PersProtect for Chrome</title>
+<meta name="description" content="Review the terms for PersProtect for Chrome, what is shared with TypeSafe.pro, Google Web Risk and PostHog, and how to control checks and statistics.">
+<title>Terms of Use and Privacy Policy · PersProtect for Chrome</title>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <header><a href="https://persprotect.com/"><img src="../icon.png" width="38" height="38" alt="">PersProtect</a><span>Chrome extension</span></header>
 <main>
-<h1>Privacy Policy</h1>
-<p class="date">Effective <time datetime="2026-12-19">December 19, 2026</time></p>
-<p class="lead">PersProtect for Chrome checks website names for signs of phishing and malware. Protection starts off. Version 0.2.0 adds Web Risk checks for eligible accounts. Earlier versions only perform the hostname check. When you turn it on, the extension shares the hostnames you visit with TypeSafe.pro to check for threats.</p>
+<h1>Terms of Use and Privacy Policy</h1>
+<p class="date">Effective <time datetime="2026-12-29">December 29, 2026</time></p>
+<p class="lead">Free hostname protection works without an account. In version 0.3.0, accepting the terms enables account access and usage statistics. The checkbox starts unchecked, including after an upgrade.</p>
+<section id="terms">
+<h2>Terms of Use</h2>
+<p>Use PersProtect for Chrome to check sites for possible phishing, malware and unwanted software. Checks can finish after a page loads. A warning can be mistaken, and the absence of a warning does not guarantee safety. Keep your browser safeguards enabled.</p>
+<p>Use your own PersProtect session for account features. Web Risk requires server permission and is subject to account limits of six checks per minute and forty per day. Checks may be unavailable. Do not use the extension to bypass service limits.</p>
+<p>By checking the box in the popup you agree to the account and statistics features described here. To stop both, uncheck it at any time. This keeps your free protection setting and does not sign you out of the website. Turning off Protection alone stops site checks but does not withdraw acceptance.</p>
+</section>
+<section id="privacy">
+<h2>Privacy Policy</h2>
+<p>On a new installation, Protection is off. Turning it on sends hostnames to TypeSafe.pro. Accepting the terms is optional for this feature. Web Risk also requires Protection to be on.</p>
+</section>
 <aside>
 <strong>What gets sent</strong>
 <p class="url"><span>https://</span><mark>shop.example.com</mark><span>/cart?item=42</span></p>
@@ -32,10 +42,21 @@ TypeSafe.pro receives the highlighted hostname. With Web Risk enabled, PersProte
 <p>We have not verified how long the gateway or its upstream provider retains requests or whether they use them for training. For questions about provider logs or deletion, contact <a href="mailto:support@typesafe.pro">support@typesafe.pro</a> or reach out to us below.</p>
 </section>
 <section>
-<h2>Account access and Web Risk in version 0.2.0</h2>
-<p>Opening the popup checks your account at persprotect.com even when protection is off. The extension also refreshes access as needed for Web Risk. Chrome includes your existing PersProtect session cookies on requests to PersProtect. The access request contains no visited URL. PersProtect returns sign-in status, subscription status, administrator role and eligibility. The extension does not copy cookies or send them to TypeSafe.pro or Google.</p>
-<p>Turning on protection after reviewing the disclosure enables automatic Web Risk checks if your account is eligible. If you previously enabled hostname protection, it continues alone until you allow the new checks. The first eligible visit to a hostname sends the scheme, hostname, port if present and path to PersProtect over HTTPS. PersProtect forwards this address to Google Web Risk to detect phishing, malware and unwanted software. A path can include personal identifiers or private links. The extension excludes query strings, fragments and addresses containing embedded credentials from Web Risk submissions.</p>
+<h2>Account access and Web Risk</h2>
+<p>In 0.3.0, the extension checks your account at persprotect.com when you accept the terms and each time you open the popup after that, even with Protection off. The extension also refreshes access as needed for Web Risk. Chrome includes your existing PersProtect session cookies on requests to PersProtect. The access request contains no visited URL. PersProtect returns sign-in status, subscription status, administrator role and eligibility. The extension does not copy cookies or send them to TypeSafe.pro or Google.</p>
+<p>If you upgrade, your previous Protection setting is kept. No session check or Web Risk request is made in 0.3.0 until you accept. An eligible account then receives automatic checks while Protection is on. The first eligible visit to a hostname sends the scheme, hostname, port if present and path to PersProtect over HTTPS. PersProtect forwards this address to Google Web Risk to detect phishing, malware and unwanted software. A path can include personal identifiers or private links. The extension excludes query strings, fragments and addresses containing embedded credentials from Web Risk submissions.</p>
 <p>PersProtect receives connection information such as your IP address and uses your account to enforce request limits. The server may record a check event with your account ID and whether the service was available via PostHog. The event does not include the submitted URL. See the <a href="https://persprotect.com/legal/privacy">PersProtect privacy policy</a> and <a href="https://cloud.google.com/terms/cloud-privacy-notice">Google Cloud Privacy Notice</a> for more on provider processing. The local cache period below does not determine provider retention.</p>
+</section>
+<section>
+<h2>Usage statistics in 0.3.0</h2>
+<p>We use operational statistics to measure how often protection is enabled, whether account access works and how reliably checks run. Collection starts only after you check the box. It applies to signed-out and signed-in use. We never backfill earlier activity.</p>
+<ul>
+<li>When you open the popup after acceptance, we record the protection setting, sign-in status and whether Web Risk is available. We also record changes to Protection and clicks on the sign-in button.</li>
+<li>Daily totals group completed checks, errors, rate-limit responses and warnings by service and sign-in status. A missing or stale account response is reported as unknown. These totals do not identify which site was checked or when a particular site was visited.</li>
+</ul>
+<p>The extension sends these events to PersProtect without cookies. PersProtect processes network information such as your IP address for rate limiting. It forwards only the event fields to <a href="https://posthog.com/privacy">PostHog</a> in the EU with a shared technical identifier and person profiles disabled. These events exclude URLs, hostnames, page contents, individual verdicts, account and installation IDs, subscription and payment data. The separate account-linked server event for Web Risk described above is unchanged.</p>
+<p>Daily counters are stored locally until later activity after the UTC day changes. Older batches are discarded rather than sent if more than eight days have passed since the start of that day. Unchecking the box stops new collection and clears pending counters. It cannot recall data already sent. Contact us below for data retention and privacy requests.</p>
+<p><strong>Earlier versions.</strong> Version 0.2.0 checks account access when you open the popup, even with Protection off, and offers Web Risk after its sharing notice. Version 0.1.0 only checks hostnames. Neither sends the new usage statistics.</p>
 </section>
 <section>
 <h2>What stays on your device</h2>
@@ -48,7 +69,7 @@ TypeSafe.pro receives the highlighted hostname. With Web Risk enabled, PersProte
 </section>
 <section>
 <h2>How we use your data</h2>
-<p>PersProtect uses browsing information only to provide site checks and warnings. The extension contains no advertising or analytics scripts. We do not sell browsing data.</p>
+<p>PersProtect uses site addresses for checks and warnings. We use operational statistics to maintain and improve protection. We do not sell browsing data or use it for advertising.</p>
 <p>Our use of information received from Google APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 </section>
 <section>
